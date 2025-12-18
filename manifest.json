@@ -1,0 +1,12 @@
+{
+  "name": "ふんわりベーカリー",
+  "short_name": "Bakery",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff8f0",
+  "theme_color": "#fff3e0",
+  "icons": [
+    { "src": "images/baguette.jpg", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/baguette.jpg", "sizes": "512x512", "type": "image/png" }
+  ]
+}

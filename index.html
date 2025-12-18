@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ふんわりベーカリー</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#fff3e0">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ローディング -->
+<div id="loader">
+  <div class="wheat">🌾</div>
+  <p>パンを焼いています…</p>
+</div>
+
+<!-- ヘッダー -->
+<header class="header">
+  <div class="logo">🥐 ふんわりベーカリー</div>
+
+  <nav class="nav" id="nav">
+    <a href="#top">トップ</a>
+    <a href="#bread">パン</a>
+    <a href="#about">こだわり</a>
+    <a href="#sns">SNS</a>
+  </nav>
+
+  <button class="hamburger" id="hamburger" aria-label="メニュー">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- トップ -->
+<section id="top">
+  <div class="hero-content">
+    <h1 class="fade-up">ふんわりベーカリー</h1>
+    <p class="fade-up">毎日焼きたて、やさしいパン。</p>
+
+    <div class="slideshow">
+      <img src="images/baguette.jpg" alt="パン1" class="active">
+      <img src="images/33929359_s.jpg" alt="パン2">
+      <img src="images/33917249_s.jpg" alt="パン3">
+    </div>
+  </div>
+      <!-- スライド下テキスト -->
+    <div class="slide-caption">
+      <h2 class="fade-up">本日のおすすめパン</h2>
+      <p class="fade-up">毎日変わる焼きたてパンの中から、スタッフおすすめの一品を紹介します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- パン一覧 -->
+<section id="bread" class="parallax">
+  <div class="overlay">
+    <h2 class="fade-up">今日のパン</h2>
+    <ul id="today-bread"></ul>
+    <h2 class="fade-up">本日のおすすめ</h2>
+    <p id="recommend"></p>
+  </div>
+</section>
+
+<!-- こだわり・素材 -->
+<section id="about" class="parallax">
+  <div class="overlay">
+    <h2 class="fade-up">こだわりのパン作り</h2>
+    <p class="fade-up">毎朝手ごねで仕込む、ふんわり食感のパン。地元産の小麦と無添加素材を使用しています。</p>
+
+    <h2>使っている素材</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="images/komugi.jpg" alt="小麦">
+        <h3 class="fade-up">国産小麦</h3>
+        <p class="fade-up">風味豊かで安心安全な小麦を使用。</p>
+      </div>
+      <div class="card">
+        <img src="images/bataer.jpg" alt="バター">
+        <h3 class="fade-up">無塩バター</h3>
+        <p class="fade-up">生地をふんわりさせるためにこだわりのバター。</p>
+      </div>
+      <div class="card">
+        <img src="images/komugi2.jpg" alt="天然酵母">
+        <h3 class="fade-up">天然酵母</h3>
+        <p class="fade-up">ゆっくり発酵させることで香りと旨味を引き出します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 営業時間・予約 -->
+<section id="status">
+  <p id="open-status"></p>
+  <a href="#" id="reserve-btn" class="btn">LINEで予約</a>
+  <p id="reserve-note"></p>
+</section>
+
+<!-- SNS -->
+<section id="sns">
+  <h2>最新情報</h2>
+  <!-- <iframe src="https://www.instagram.com/p/CODE/embed" class="instagram"></iframe>
+ -->
+  <!-- Instagram埋め込み -->
+  <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DRo1pajEb6g/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px rgba(0,0,0,0.5),0 1px 10px rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:calc(100% - 2px);">
+    <div style="padding:16px;">
+      <a href="https://www.instagram.com/p/DRo1pajEb6g/" style="text-align:center; text-decoration:none; width:100%;" target="_blank">
+        Instagram投稿を見る
+      </a>
+    </div>
+  </blockquote>
+   <script async src="//www.instagram.com/embed.js"></script>
+  <div class="socials">
+    <a href="https://twitter.com/" target="_blank">X</a>
+    <a href="mailto:info@example.com">メール</a>
+  </div>
+  <a href="https://www.google.com/maps" target="_blank" class="btn">
+    Googleで店舗を見る
+  </a>
+</section>
+
+<footer>
+  © 2025 ふんわりベーカリー
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

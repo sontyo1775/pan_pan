@@ -1,0 +1,188 @@
+/* 基本設定 */
+body {
+  margin: 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  color: #5a4634;
+  background: #fff8f0;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height: 100%; }
+ul, ol { list-style: none; }
+a { text-decoration: none; color: inherit; }
+button { background:none; border:none; cursor:pointer; font:inherit; }
+img { display:block; max-width:100%; }
+
+/* ローディング */
+#loader { position:fixed; inset:0; background:#fff8f0; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:9999; }
+.wheat { font-size:3rem; animation: spin 2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ヘッダー */
+.header {
+  position: fixed; top:0; left:0; width:100%; height:60px;
+  background:#fff; display:flex; justify-content:space-between; align-items:center;
+  padding:0 20px; box-shadow:0 2px 5px rgba(0,0,0,0.05); z-index:1000;
+  transition: transform 0.3s;
+}
+.header.hide { transform: translateY(-100%); }
+.logo { font-weight:bold; font-size:1.5rem; line-height:60px; }
+/* スライド下のキャプション */
+.slide-caption {
+  margin-top: 20px;
+  text-align: center;
+  background: rgba(255, 248, 240, 0.7); /* ふんわり背景 */
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.slide-caption h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #5a4634;
+}
+
+.slide-caption p {
+  font-size: 1.1rem;
+  color: #5a4634;
+}
+
+/* ナビPC版 */
+.nav { display:flex; gap:20px; align-items:center; height:100%; position:static; }
+.nav a { font-weight:600; line-height:60px; padding:0 10px; }
+
+/* ハンバーガー */
+.hamburger { display:none; flex-direction:column; justify-content:center; gap:5px; width:30px; height:30px; }
+.hamburger span { display:block; width:100%; height:3px; background:#5a4634; transition:0.3s; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px,-6px); }
+
+/* セクション */
+section { padding:100px 20px; text-align:center; }
+.fade-up { opacity:0; transform:translateY(30px); transition: all 0.8s ease-out; }
+.fade-up.show { opacity:1; transform:translateY(0); }
+/* パララックス背景 */
+#bread.parallax { 
+  background-image: url('images/33863582_m.jpg');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+#about.parallax { 
+  background-image: url('images/33863582_m.jpg'); 
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  min-height: 80vh;
+}
+
+
+/* パン一覧 */
+#today-bread {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+}
+
+#today-bread li {
+  background: #fff;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#today-bread img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: float 4s ease-in-out infinite;
+}
+#sns {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 子要素を中央寄せ */
+  gap: 20px; /* SNSリンクなどの間隔 */
+}
+
+.instagram-media {
+  display: block;       /* ブロック要素にする */
+  margin: 0 auto;       /* 左右中央寄せ */
+  max-width: 540px;     /* Instagram推奨の最大幅 */
+  width: 100%;          /* レスポンシブ対応 */
+}
+
+
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+
+/* パララックス背景 */
+.parallax { background-attachment:fixed; background-size:cover; background-position:center; position:relative; display:flex; justify-content:center; align-items:center; }
+.parallax .overlay { background:rgba(255,248,240,0.7); width:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:40px 20px; }
+
+/* スライドショー */
+.slideshow { position:relative; width:100%; max-width:2000px; height:300px; overflow:hidden; border-radius:20px; margin-top:20px; }
+.slideshow img { position:absolute; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1s ease-in-out; }
+.slideshow img.active { opacity:1; }
+
+/* カード表示 */
+.cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:20px; }
+.card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 200px;
+  text-align: center; /* ← ここで子要素の画像も中央に */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* さらに確実に中央揃え */
+}
+.card img { width:100px; height:100px; border-radius:50%; margin-bottom:10px; object-fit:cover; }
+.card h3 { margin:10px 0 5px; font-size:1.1rem; }
+.card p { font-size:0.9rem; color:#5a4634; }
+
+/* ボタン */
+.btn { display:inline-block; padding:15px 30px; background:#d8b58a; color:#fff; border-radius:30px; text-decoration:none; margin-top:10px; }
+
+/* Instagram */
+.instagram { width:100%; max-width:400px; height:480px; border:none; margin:0 auto; }
+
+/* SNSリンク */
+.socials { display:flex; justify-content:center; gap:20px; margin:10px 0; }
+
+/* スマホ対応 */
+@media (max-width:768px) {
+  section { padding:60px 15px; }
+  .hamburger { display:flex; }
+  .nav { position:fixed; top:60px; right:-100%; width:200px; height:calc(100vh-60px); flex-direction:column; background:#fff; padding:20px; gap:15px; transition:right 0.3s ease; z-index:999; }
+  .nav.open { right:0; }
+  .nav a { line-height:normal; }
+  .cards { flex-direction:column; align-items:center; }
+  .card { width:80%; }
+}
